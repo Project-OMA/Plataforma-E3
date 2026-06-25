@@ -3,11 +3,17 @@
     transform: translateX(-50%);
     z-index: 0;
     pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-.image {
-    display: block;
-    width: clamp(180px, 12vw, 260px);
-    height: auto;
-    user-select: none;
+.tileIcon {
+    width: 22px;
+    height: 22px;
+    border: 2px solid currentColor;
+    box-sizing: border-box;
 }
