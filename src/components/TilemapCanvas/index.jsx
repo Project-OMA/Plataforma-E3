@@ -7,6 +7,7 @@ import { useSpriteSheetMap } from '../../hook/useSpriteSheetMap';
 import { AccessibleGridOverlay } from '../AccessibleGridOverlay';
 import { spritesMap } from '../../SpritesMap';
 import { FaArrowsRotate, FaTrash } from "react-icons/fa6";
+import { BsEraserFill } from "react-icons/bs";
 import { TileScale } from '../TileScale';
 
 export function TilemapCanvas() {
@@ -32,6 +33,12 @@ export function TilemapCanvas() {
     const [offset, setOffset] = useState({ x: 0, y: 0 });
     const [isDrawing, setIsDrawing] = useState(false);
     const [eraseSelection, setEraseSelection] = useState(null);
+
+    const [eraserCursor, setEraserCursor] = useState({
+        visible: false,
+        x: 0,
+        y: 0
+    });
 
     const tileScaleStyle = {
         left: `${canvasSize.width / 2 + offset.x}px`,
@@ -463,6 +470,12 @@ export function TilemapCanvas() {
     };
 
     const handleMouseMove = (e) => {
+        setEraserCursor({
+            visible: true,
+            x: e.clientX,
+            y: e.clientY
+        });
+
         updateHoverCell(e);
 
         if (activeTool === 'eraser' && eraseSelection) {
@@ -500,6 +513,12 @@ export function TilemapCanvas() {
         if (activeTool !== 'eraser') {
             setEraseSelection(null);
         }
+
+        setEraserCursor({
+            visible: false,
+            x: 0,
+            y: 0
+        });
     };
 
     const updateHoverCell = (e) => {
@@ -655,8 +674,24 @@ export function TilemapCanvas() {
         setSelectedLayerSprite(null);
     };
 
+    const eraserWarningStyle = {
+        left: `${canvasSize.width / 2 + offset.x + (NUM_COLS * TILE_SIZE * scale) / 2}px`,
+        top: `${canvasSize.height / 2 + offset.y - (NUM_ROWS * TILE_SIZE * scale) / 2}px`
+    };
+
+    const toggleEraser = () => {
+        if (activeTool === 'eraser') {
+            setActiveTool('default');
+            setSelectedSprite(previousSelectedSprite);
+            return;
+        }
+
+        setPreviousSelectedSprite(selectedSprite);
+        setActiveTool('eraser');
+    };
+
     return (
-        <div className={styles.container}>
+        <div className={`${styles.canvas} ${activeTool === 'eraser' ? styles.hideCursor : ''}`}>
             <canvas
                 ref={canvasRef}
                 onMouseDown={handleMouseDown}
@@ -666,6 +701,25 @@ export function TilemapCanvas() {
                 onContextMenu={(e) => e.preventDefault()}
                 className={styles.canvas}
             />
+
+            {activeTool === 'eraser' && (
+                <div
+                    className={styles.eraserWarning}
+                    style={eraserWarningStyle}
+                >
+                    Modo apagador ativado
+                </div>
+            )}
+
+            {activeTool === 'eraser' && eraserCursor.visible && (
+                <BsEraserFill
+                    className={styles.eraserCursor}
+                    style={{
+                        left: eraserCursor.x,
+                        top: eraserCursor.y
+                    }}
+                />
+            )}
 
             <TileScale style={tileScaleStyle} />
 
