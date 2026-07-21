@@ -16,7 +16,9 @@ export function LayerList() {
     const { tilemap, isElementsOpen, setIsElementsOpen, setIsMenuOpen, displacementSidebarMenu, selectedLayer, setSelectedLayer } = useTileMap();
 
     const toggleLayer = (layerId) => {
-        setSelectedLayer(layerId);
+        setSelectedLayer(prev =>
+            prev === layerId ? null : layerId
+        );
     };
 
     const handleElementsOpen = () => { setIsElementsOpen(!isElementsOpen); }
