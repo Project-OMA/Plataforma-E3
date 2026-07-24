@@ -4,7 +4,10 @@ import { Sidebar } from '../Sidebar';
 import styles from './Banners.module.css'
 
 import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
+import { Tutorials } from '../Tutorials';
+import { startImportExportTutorial } from '../Tutorials/ScriptDriver/ImportExportTutorial';
 
 const banners = [
     { id: 1, img: "controles.jpg", titulo: "controls" },
@@ -12,15 +15,19 @@ const banners = [
     { id: 3, img: "sobre.jpg", titulo: "about" },
 ];
 
-export function Banners(){
+export function Banners() {
 
-    const {t} = useTranslation();
+    const { t } = useTranslation();
+    const [isTutorialsOpen, setIsTutorialsOpen] = useState(false);
+    const [shouldStartImportExportTutorial, setShouldStartImportExportTutorial] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
         setIsDisplayOpen, displacementSidebarDisplay,
-        setIsAttributesOpen, 
-        setSettingsOpen
+        setIsAttributesOpen,
+        setSettingsOpen,
+        isMenuOpen,
+        setIsMenuOpen
     } = useTileMap();
 
     const handleHelpOpen = () => {
@@ -29,48 +36,77 @@ export function Banners(){
         setIsAttributesOpen(false);
     }
 
+    const handleImportExportTutorial = () => {
+        setIsTutorialsOpen(false);
+        setShouldStartImportExportTutorial(true);
+        setIsMenuOpen(true);
+    };
+
     useEffect(() => {
-        if(isHelpOpen) {
+        if (isHelpOpen) {
             setSettingsOpen(false);
         }
     }, [isHelpOpen])
 
-    return(
-        <Sidebar
-            title={t('help')}
-            icon={<FaQuestion/>}
-            active={isHelpOpen}
-            borderTopLeftRadiusButton={15}
-            borderBottomLeftRadiusButton={15}
-            borderTopLeftRadiusBody={15}
-            positionBottom={106}
-            horizontalAlignment="bottom"
-            verticalAlignment="left"
-            toggleSidebar={isHelpOpen}
-            onClick={handleHelpOpen}
-            setDisplacementSidebar={setDisplacementSidebarHelp}
-            positionLeft={displacementSidebarDisplay}
-        >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px'}}>
-                {banners.map( banner => (
-                    <div 
-                        className={styles.banner} 
-                        style={{
-                            background: `url(/banners/${banner.img})`,
-                            backgroundPosition: 'center center',
-                            backgroundSize: 'cover',
-                            backgroundRepeat: 'no-repeat',
-                            width: '250px'
-                        }}
-                        tabIndex={0}
-                        aria-label={t(`${banner.titulo}`)}
-                    >
-                        <div className={styles.bannerContent}>
-                            <h4 className={styles.title} >{t(`${banner.titulo}`)}</h4>
+    useEffect(() => {
+        if (shouldStartImportExportTutorial && isMenuOpen) {
+            startImportExportTutorial();
+            setShouldStartImportExportTutorial(false);
+        }
+    }, [shouldStartImportExportTutorial, isMenuOpen]);
+
+
+    return (
+        <>
+            <Sidebar
+                title={t('help')}
+                icon={<FaQuestion />}
+                active={isHelpOpen}
+                borderTopLeftRadiusButton={15}
+                borderBottomLeftRadiusButton={15}
+                borderTopLeftRadiusBody={15}
+                positionBottom={106}
+                horizontalAlignment="bottom"
+                verticalAlignment="left"
+                toggleSidebar={isHelpOpen}
+                onClick={handleHelpOpen}
+                setDisplacementSidebar={setDisplacementSidebarHelp}
+                positionLeft={displacementSidebarDisplay}
+            >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {banners.map(banner => (
+                        <div
+                            className={styles.banner}
+                            onClick={() => {
+                                if (banner.id === 2) {
+                                    setIsTutorialsOpen(true);
+                                }
+                            }}
+                            style={{
+                                background: `url(/banners/${banner.img})`,
+                                backgroundPosition: 'center center',
+                                backgroundSize: 'cover',
+                                backgroundRepeat: 'no-repeat',
+                                width: '250px'
+                            }}
+                            tabIndex={0}
+                            aria-label={t(`${banner.titulo}`)}
+                        >
+                            <div className={styles.bannerContent}>
+                                <h4 className={styles.title}>
+                                    {t(`${banner.titulo}`)}
+                                </h4>
+                            </div>
                         </div>
-                    </div>
-                ))}
-            </div>
-        </Sidebar>
+                    ))}
+                </div>
+            </Sidebar>
+
+            <Tutorials
+                active={isTutorialsOpen}
+                setActive={setIsTutorialsOpen}
+                onStartImportExport={handleImportExportTutorial}
+            />
+        </>
     )
 }
