@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { Tutorials } from '../Tutorials';
 import { startImportExportTutorial } from '../Tutorials/ScriptDriver/ImportExportTutorial';
 import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
+import { startToolsTutorial } from '../Tutorials/ScriptDriver/ToolsTutorial';
 
 
 const banners = [
@@ -23,6 +24,7 @@ export function Banners() {
     const [isTutorialsOpen, setIsTutorialsOpen] = useState(false);
     const [shouldStartImportExportTutorial, setShouldStartImportExportTutorial] = useState(false);
     const [shouldStartElementsTutorial, setShouldStartElementsTutorial] = useState(false);
+    const [shouldStartToolsTutorial, setShouldStartToolsTutorial] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
@@ -53,6 +55,11 @@ export function Banners() {
         setIsElementsOpen(true);
     };
 
+    const handleToolsTutorial = () => {
+        setIsTutorialsOpen(false);
+        setShouldStartToolsTutorial(true);
+    };
+
     useEffect(() => {
         if (isHelpOpen) {
             setSettingsOpen(false);
@@ -73,6 +80,12 @@ export function Banners() {
         }
     }, [shouldStartElementsTutorial, isElementsOpen]);
 
+    useEffect(() => {
+        if (shouldStartToolsTutorial) {
+            startToolsTutorial();
+            setShouldStartToolsTutorial(false);
+        }
+    }, [shouldStartToolsTutorial]);
 
     return (
         <>
@@ -125,6 +138,7 @@ export function Banners() {
                 setActive={setIsTutorialsOpen}
                 onStartImportExport={handleImportExportTutorial}
                 onStartElements={handleElementsTutorial}
+                onStartTools={handleToolsTutorial}
             />
         </>
     )

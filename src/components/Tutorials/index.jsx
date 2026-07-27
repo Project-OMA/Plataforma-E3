@@ -7,7 +7,8 @@ export function Tutorials({
     active = false,
     setActive,
     onStartImportExport,
-    onStartElements
+    onStartElements,
+    onStartTools
 }) {
     if (!active) return null;
 
@@ -39,6 +40,12 @@ export function Tutorials({
                         onClick={onStartElements}
                     >
                         Elementos
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onStartTools}
+                    >
+                        Ferramentas de edição
                     </button>
                 </div>
 
