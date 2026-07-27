@@ -8,7 +8,8 @@ export function Tutorials({
     setActive,
     onStartImportExport,
     onStartElements,
-    onStartTools
+    onStartTools,
+    onStartSpritesCategory
 }) {
     if (!active) return null;
 
@@ -48,7 +49,12 @@ export function Tutorials({
                         Ferramentas de edição
                     </button>
                 </div>
-
+                <button
+                    type="button"
+                    onClick={onStartSpritesCategory}
+                >
+                    Categoria de sprites
+                </button>
             </div>
         </div>
     );

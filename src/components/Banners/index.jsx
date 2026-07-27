@@ -10,6 +10,9 @@ import { Tutorials } from '../Tutorials';
 import { startImportExportTutorial } from '../Tutorials/ScriptDriver/ImportExportTutorial';
 import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
 import { startToolsTutorial } from '../Tutorials/ScriptDriver/ToolsTutorial';
+import { startSpritesCategoryTutorial } from '../Tutorials/ScriptDriver/SpritesCategoryTutorial';
+
+import { spritesMap } from '../../SpritesMap';
 
 
 const banners = [
@@ -25,6 +28,7 @@ export function Banners() {
     const [shouldStartImportExportTutorial, setShouldStartImportExportTutorial] = useState(false);
     const [shouldStartElementsTutorial, setShouldStartElementsTutorial] = useState(false);
     const [shouldStartToolsTutorial, setShouldStartToolsTutorial] = useState(false);
+    const [shouldStartSpritesCategoryTutorial, setShouldStartSpritesCategoryTutorial] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
@@ -34,7 +38,8 @@ export function Banners() {
         isMenuOpen,
         setIsMenuOpen,
         isElementsOpen,
-        setIsElementsOpen
+        setIsElementsOpen,
+        setSelectedCategory,
     } = useTileMap();
 
     const handleHelpOpen = () => {
@@ -58,6 +63,17 @@ export function Banners() {
     const handleToolsTutorial = () => {
         setIsTutorialsOpen(false);
         setShouldStartToolsTutorial(true);
+    };
+
+    const handleSpritesCategoryTutorial = () => {
+        setIsTutorialsOpen(false);
+        setShouldStartSpritesCategoryTutorial(true);
+
+        const firstSpriteCategory = spritesMap.find(
+            item => item.sprites?.length > 0
+        )?.category ?? null;
+
+        setSelectedCategory(firstSpriteCategory);
     };
 
     useEffect(() => {
@@ -86,6 +102,13 @@ export function Banners() {
             setShouldStartToolsTutorial(false);
         }
     }, [shouldStartToolsTutorial]);
+
+    useEffect(() => {
+        if (shouldStartSpritesCategoryTutorial) {
+            startSpritesCategoryTutorial();
+            setShouldStartSpritesCategoryTutorial(false);
+        }
+    }, [shouldStartSpritesCategoryTutorial]);
 
     return (
         <>
@@ -139,6 +162,7 @@ export function Banners() {
                 onStartImportExport={handleImportExportTutorial}
                 onStartElements={handleElementsTutorial}
                 onStartTools={handleToolsTutorial}
+                onStartSpritesCategory={handleSpritesCategoryTutorial}
             />
         </>
     )
