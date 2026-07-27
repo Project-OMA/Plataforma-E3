@@ -1,10 +1,13 @@
 import styles from './Tutorials.module.css';
 import { startImportExportTutorial } from './ScriptDriver/ImportExportTutorial';
+import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
+
 
 export function Tutorials({
     active = false,
     setActive,
-    onStartImportExport
+    onStartImportExport,
+    onStartElements
 }) {
     if (!active) return null;
 
@@ -30,6 +33,12 @@ export function Tutorials({
                         onClick={onStartImportExport}
                     >
                         Importação e Exportação
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onStartElements}
+                    >
+                        Elementos
                     </button>
                 </div>
 

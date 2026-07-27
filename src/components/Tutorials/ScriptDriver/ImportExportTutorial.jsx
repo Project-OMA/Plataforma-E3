@@ -14,7 +14,16 @@ export function startImportExportTutorial() {
             element: '[aria-label="Menu"]',
             popover: {
                 title: 'Menu',
-                description: 'Este menu reúne as principais opções de gerenciamento do mapa.',
+                description: 'Este menu reúne as principais opções de gerenciamento do mapa',
+                side: 'right',
+                align: 'start'
+            }
+        },
+        {
+            element: '[aria-label="novo"]',
+            popover: {
+                title: 'Novo',
+                description: 'Utilize essa opção para abrir um novo editor',
                 side: 'right',
                 align: 'start'
             }
@@ -23,7 +32,7 @@ export function startImportExportTutorial() {
             element: '[aria-label="salvar"]',
             popover: {
                 title: 'Salvar',
-                description: 'Utilize esta opção para salvar o mapa que está sendo editado.',
+                description: 'Utilize esta opção para salvar o mapa que está sendo editado',
                 side: 'right',
                 align: 'start'
             }
@@ -32,7 +41,7 @@ export function startImportExportTutorial() {
             element: '[aria-label="abrir"]',
             popover: {
                 title: 'Abrir',
-                description: 'Utilize esta opção para abrir um mapa previamente salvo.',
+                description: 'Utilize esta opção para abrir um mapa previamente salvo',
                 side: 'right',
                 align: 'start'
             }

@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 
 import { Tutorials } from '../Tutorials';
 import { startImportExportTutorial } from '../Tutorials/ScriptDriver/ImportExportTutorial';
+import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
+
 
 const banners = [
     { id: 1, img: "controles.jpg", titulo: "controls" },
@@ -20,6 +22,7 @@ export function Banners() {
     const { t } = useTranslation();
     const [isTutorialsOpen, setIsTutorialsOpen] = useState(false);
     const [shouldStartImportExportTutorial, setShouldStartImportExportTutorial] = useState(false);
+    const [shouldStartElementsTutorial, setShouldStartElementsTutorial] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
@@ -27,7 +30,9 @@ export function Banners() {
         setIsAttributesOpen,
         setSettingsOpen,
         isMenuOpen,
-        setIsMenuOpen
+        setIsMenuOpen,
+        isElementsOpen,
+        setIsElementsOpen
     } = useTileMap();
 
     const handleHelpOpen = () => {
@@ -42,6 +47,12 @@ export function Banners() {
         setIsMenuOpen(true);
     };
 
+    const handleElementsTutorial = () => {
+        setIsTutorialsOpen(false);
+        setShouldStartElementsTutorial(true);
+        setIsElementsOpen(true);
+    };
+
     useEffect(() => {
         if (isHelpOpen) {
             setSettingsOpen(false);
@@ -54,6 +65,13 @@ export function Banners() {
             setShouldStartImportExportTutorial(false);
         }
     }, [shouldStartImportExportTutorial, isMenuOpen]);
+
+    useEffect(() => {
+        if (shouldStartElementsTutorial && isElementsOpen) {
+            startElementsTutorial();
+            setShouldStartElementsTutorial(false);
+        }
+    }, [shouldStartElementsTutorial, isElementsOpen]);
 
 
     return (
@@ -106,6 +124,7 @@ export function Banners() {
                 active={isTutorialsOpen}
                 setActive={setIsTutorialsOpen}
                 onStartImportExport={handleImportExportTutorial}
+                onStartElements={handleElementsTutorial}
             />
         </>
     )
