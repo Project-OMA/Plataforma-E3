@@ -1,7 +1,6 @@
 import styles from './Tutorials.module.css';
-import { startImportExportTutorial } from './ScriptDriver/ImportExportTutorial';
-import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
-
+import { Button } from '../Button';
+import { IoClose } from "react-icons/io5";
 
 export function Tutorials({
     active = false,
@@ -16,15 +15,15 @@ export function Tutorials({
     if (!active) return null;
 
     return (
-        <div className={styles.overlay}>
-            <div className={styles.dialog}>
+        <div className={styles.overlay} onClick={() => setActive(false)}>
+            <div className={styles.dialog} onClick={(e) => e.stopPropagation()}>
 
                 <button
                     className={styles.closeButton}
                     onClick={() => setActive(false)}
                     aria-label="Fechar tutoriais"
                 >
-                    ×
+                    <IoClose />
                 </button>
 
                 <h2 className={styles.title}>
@@ -32,42 +31,92 @@ export function Tutorials({
                 </h2>
 
                 <div className={styles.content}>
-                    <button
-                        type="button"
+
+                    <Button
+                        info="Importação e Exportação"
                         onClick={onStartImportExport}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                        borderBottomRightRadius={15}
+                        borderBottomLeftRadius={15}
+                        style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
                     >
-                        Importação e Exportação
-                    </button>
-                    <button
-                        type="button"
+                        <span className={styles.buttonText}>
+                            Importação e exportação
+                        </span>
+                    </Button>
+
+                    <Button
+                        info="Elementos"
                         onClick={onStartElements}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                        borderBottomRightRadius={15}
+                        borderBottomLeftRadius={15}
+                        style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
+
                     >
-                        Elementos
-                    </button>
-                    <button
-                        type="button"
+                        <span className={styles.buttonText}>
+                            Elementos
+                        </span>
+                    </Button>
+
+                    <Button
+                        info="Ferramentas de edição"
                         onClick={onStartTools}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                        borderBottomRightRadius={15}
+                        borderBottomLeftRadius={15}
+                        style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
+
                     >
-                        Ferramentas de edição
-                    </button>
-                    <button
-                        type="button"
+                        <span className={styles.buttonText}>
+                            Ferramentas de edição
+                        </span>
+                    </Button>
+                    <Button
+                        info="Categoria de sprites"
                         onClick={onStartSpritesCategory}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                        borderBottomRightRadius={15}
+                        borderBottomLeftRadius={15}
+                        style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
+
                     >
-                        Categoria de sprites
-                    </button>
-                    <button
-                        type="button"
+                        <span className={styles.buttonText}>
+                            Categoria de sprites
+                        </span>
+                    </Button>
+
+                    <Button
+                        info="Barra lateral direita"
                         onClick={onStartRightSidebar}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                        borderBottomRightRadius={15}
+                        borderBottomLeftRadius={15}
+                        style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
                     >
-                        Barra lateral direita
-                    </button>
-                    <button
-                        type="button"
+                        <span className={styles.buttonText}>
+                            Barra lateral direita
+                        </span>
+                    </Button>
+
+                    <Button
+                        info="Configurações"
                         onClick={onStartSettings}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                        borderBottomRightRadius={15}
+                        borderBottomLeftRadius={15}
+                        style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
                     >
-                        Configurações
-                    </button>
+                        <span className={styles.buttonText}>
+                            Configurações
+                        </span>
+                    </Button>
                 </div>
             </div>
         </div>
