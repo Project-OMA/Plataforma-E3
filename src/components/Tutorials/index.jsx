@@ -10,7 +10,8 @@ export function Tutorials({
     onStartElements,
     onStartTools,
     onStartSpritesCategory,
-    onStartRightSidebar
+    onStartRightSidebar,
+    onStartSettings
 }) {
     if (!active) return null;
 
@@ -60,6 +61,12 @@ export function Tutorials({
                         onClick={onStartRightSidebar}
                     >
                         Barra lateral direita
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onStartSettings}
+                    >
+                        Configurações
                     </button>
                 </div>
             </div>

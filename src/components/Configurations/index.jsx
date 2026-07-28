@@ -4,18 +4,18 @@ import { useEffect, useState } from "react";
 
 import { IoIosSettings } from "react-icons/io";
 
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useTileMap } from '../../contexts/TileMapContext';
 import { Button } from '../Button';
 import { DimensionConfiguration } from '../DimensionConfiguration';
 import { LanguageConfiguration } from '../LanguageConfiguration';
 import { ToggleButton } from '../ToggleButton';
 
-export function Configuration(){
+export function Configuration() {
 
     const {
-        settingsOpen, setSettingsOpen, 
-        setIsAttributesOpen, 
+        settingsOpen, setSettingsOpen,
+        setIsAttributesOpen,
         setIsHelpOpen,
         setIsDisplayOpen
     } = useTileMap();
@@ -28,16 +28,16 @@ export function Configuration(){
     };
 
     useEffect(() => {
-        if(settingsOpen) {
+        if (settingsOpen) {
             setIsAttributesOpen(false);
             setIsHelpOpen(false);
             setIsDisplayOpen(false);
         }
     }, [settingsOpen])
 
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
-    return(
+    return (
         <div className={styles.container}>
             <div className={styles.button}>
                 <Button
@@ -49,7 +49,7 @@ export function Configuration(){
                     onClick={toggleSettings}
                     active={settingsOpen}
                 >
-                    <IoIosSettings/>
+                    <IoIosSettings />
                 </Button>
             </div>
 
@@ -59,17 +59,17 @@ export function Configuration(){
                         <h2>{t('settings')}</h2>
                         <div className={styles.divider}></div>
                     </div>
-                    
-                    <DimensionConfiguration/>
-                    
-                    <LanguageConfiguration/>
-                    
-                    <div>
+
+                    <DimensionConfiguration />
+
+                    <LanguageConfiguration />
+
+                    <div aria-label='feedback-container'>
                         <h4 className={styles.title}>{t('sound_feedback')}</h4>
                         <ToggleButton ativo={isSoundFeedback} onChange={setIsSoundFeedback} />
                     </div>
 
-                    <div>
+                    <div aria-label='advanced-container'>
                         <h4 className={styles.title}>{t('advanced_mode')}</h4>
                         <ToggleButton ativo={isAdvancedMode} onChange={setIsAdvancedMode} />
                     </div>

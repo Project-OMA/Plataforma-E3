@@ -13,6 +13,7 @@ import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutoria
 import { startToolsTutorial } from '../Tutorials/ScriptDriver/ToolsTutorial';
 import { startSpritesCategoryTutorial } from '../Tutorials/ScriptDriver/SpritesCategoryTutorial';
 import { startRightSidebarTutorial } from '../Tutorials/ScriptDriver/RightSidebarTutorial';
+import { startSettingsTutorial } from '../Tutorials/ScriptDriver/SettingsTutorial';
 
 const banners = [
     { id: 1, img: "controles.jpg", titulo: "controls" },
@@ -29,6 +30,7 @@ export function Banners() {
     const [shouldStartToolsTutorial, setShouldStartToolsTutorial] = useState(false);
     const [shouldStartSpritesCategoryTutorial, setShouldStartSpritesCategoryTutorial] = useState(false);
     const [shouldStartRightSidebarTutorial, setShouldStartRightSidebarTutorial] = useState(false);
+    const [shouldStartSettingsTutorial, setShouldStartSettingsTutorial] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
@@ -87,6 +89,12 @@ export function Banners() {
         setShouldStartRightSidebarTutorial(true);
     };
 
+    const handleSettingsTutorial = () => {
+        setIsTutorialsOpen(false);
+        setShouldStartSettingsTutorial(true);
+        setSettingsOpen(true);
+    };
+
     useEffect(() => {
         if (isHelpOpen) {
             setSettingsOpen(false);
@@ -132,6 +140,16 @@ export function Banners() {
             setShouldStartRightSidebarTutorial(false);
         }
     }, [shouldStartRightSidebarTutorial, isAttributesOpen]);
+
+    useEffect(() => {
+        if (shouldStartSettingsTutorial) {
+            startSettingsTutorial({
+                setSettingsOpen
+            });
+
+            setShouldStartSettingsTutorial(false);
+        }
+    }, [shouldStartSettingsTutorial]);
 
     return (
         <>
@@ -187,6 +205,7 @@ export function Banners() {
                 onStartTools={handleToolsTutorial}
                 onStartSpritesCategory={handleSpritesCategoryTutorial}
                 onStartRightSidebar={handleRightSidebarTutorial}
+                onStartSettings={handleSettingsTutorial}
             />
         </>
     )
