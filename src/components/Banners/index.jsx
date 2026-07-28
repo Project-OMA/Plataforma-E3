@@ -1,6 +1,7 @@
 import { FaQuestion } from 'react-icons/fa6';
 import { useTileMap } from '../../contexts/TileMapContext';
 import { Sidebar } from '../Sidebar';
+import { spritesMap } from '../../SpritesMap';
 import styles from './Banners.module.css'
 
 import { useTranslation } from 'react-i18next';
@@ -11,9 +12,7 @@ import { startImportExportTutorial } from '../Tutorials/ScriptDriver/ImportExpor
 import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
 import { startToolsTutorial } from '../Tutorials/ScriptDriver/ToolsTutorial';
 import { startSpritesCategoryTutorial } from '../Tutorials/ScriptDriver/SpritesCategoryTutorial';
-
-import { spritesMap } from '../../SpritesMap';
-
+import { startRightSidebarTutorial } from '../Tutorials/ScriptDriver/RightSidebarTutorial';
 
 const banners = [
     { id: 1, img: "controles.jpg", titulo: "controls" },
@@ -29,6 +28,7 @@ export function Banners() {
     const [shouldStartElementsTutorial, setShouldStartElementsTutorial] = useState(false);
     const [shouldStartToolsTutorial, setShouldStartToolsTutorial] = useState(false);
     const [shouldStartSpritesCategoryTutorial, setShouldStartSpritesCategoryTutorial] = useState(false);
+    const [shouldStartRightSidebarTutorial, setShouldStartRightSidebarTutorial] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
@@ -40,6 +40,7 @@ export function Banners() {
         isElementsOpen,
         setIsElementsOpen,
         setSelectedCategory,
+        isAttributesOpen
     } = useTileMap();
 
     const handleHelpOpen = () => {
@@ -76,6 +77,16 @@ export function Banners() {
         setSelectedCategory(firstSpriteCategory);
     };
 
+    const handleRightSidebarTutorial = () => {
+        setIsTutorialsOpen(false);
+
+        setIsHelpOpen(false);
+        setIsDisplayOpen(false);
+        setIsAttributesOpen(true);
+
+        setShouldStartRightSidebarTutorial(true);
+    };
+
     useEffect(() => {
         if (isHelpOpen) {
             setSettingsOpen(false);
@@ -109,6 +120,18 @@ export function Banners() {
             setShouldStartSpritesCategoryTutorial(false);
         }
     }, [shouldStartSpritesCategoryTutorial]);
+
+    useEffect(() => {
+        if (shouldStartRightSidebarTutorial && isAttributesOpen) {
+            startRightSidebarTutorial({
+                setIsAttributesOpen,
+                setIsHelpOpen,
+                setIsDisplayOpen
+            });
+
+            setShouldStartRightSidebarTutorial(false);
+        }
+    }, [shouldStartRightSidebarTutorial, isAttributesOpen]);
 
     return (
         <>
@@ -163,6 +186,7 @@ export function Banners() {
                 onStartElements={handleElementsTutorial}
                 onStartTools={handleToolsTutorial}
                 onStartSpritesCategory={handleSpritesCategoryTutorial}
+                onStartRightSidebar={handleRightSidebarTutorial}
             />
         </>
     )
