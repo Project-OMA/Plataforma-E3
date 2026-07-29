@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 
 import { Tutorials } from '../HelpMenu/Tutorials';
+import { Controls } from '../HelpMenu/Controls';
 import { startImportExportTutorial } from '../HelpMenu/Tutorials/ScriptDriver/ImportExportTutorial';
 import { startElementsTutorial } from '../HelpMenu/Tutorials/ScriptDriver/ElementsTutorial';
 import { startToolsTutorial } from '../HelpMenu/Tutorials/ScriptDriver/ToolsTutorial';
@@ -31,6 +32,7 @@ export function Banners() {
     const [shouldStartSpritesCategoryTutorial, setShouldStartSpritesCategoryTutorial] = useState(false);
     const [shouldStartRightSidebarTutorial, setShouldStartRightSidebarTutorial] = useState(false);
     const [shouldStartSettingsTutorial, setShouldStartSettingsTutorial] = useState(false);
+    const [isControlsOpen, setIsControlsOpen] = useState(false);
 
     const {
         isHelpOpen, setIsHelpOpen, setDisplacementSidebarHelp,
@@ -173,6 +175,9 @@ export function Banners() {
                         <div
                             className={styles.banner}
                             onClick={() => {
+                                if (banner.id === 1) {
+                                    setIsControlsOpen(true);
+                                }
                                 if (banner.id === 2) {
                                     setIsTutorialsOpen(true);
                                 }
@@ -196,7 +201,6 @@ export function Banners() {
                     ))}
                 </div>
             </Sidebar>
-
             <Tutorials
                 active={isTutorialsOpen}
                 setActive={setIsTutorialsOpen}
@@ -206,6 +210,10 @@ export function Banners() {
                 onStartSpritesCategory={handleSpritesCategoryTutorial}
                 onStartRightSidebar={handleRightSidebarTutorial}
                 onStartSettings={handleSettingsTutorial}
+            />
+            <Controls
+                active={isControlsOpen}
+                setActive={setIsControlsOpen}
             />
         </>
     )
