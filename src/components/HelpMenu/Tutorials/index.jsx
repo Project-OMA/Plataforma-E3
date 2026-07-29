@@ -1,5 +1,5 @@
 import styles from './Tutorials.module.css';
-import { Button } from '../Button';
+import { Button } from '../../Button';
 import { IoClose } from "react-icons/io5";
 
 export function Tutorials({

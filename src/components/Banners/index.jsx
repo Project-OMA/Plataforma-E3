@@ -7,13 +7,13 @@ import styles from './Banners.module.css'
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 
-import { Tutorials } from '../Tutorials';
-import { startImportExportTutorial } from '../Tutorials/ScriptDriver/ImportExportTutorial';
-import { startElementsTutorial } from '../Tutorials/ScriptDriver/ElementsTutorial';
-import { startToolsTutorial } from '../Tutorials/ScriptDriver/ToolsTutorial';
-import { startSpritesCategoryTutorial } from '../Tutorials/ScriptDriver/SpritesCategoryTutorial';
-import { startRightSidebarTutorial } from '../Tutorials/ScriptDriver/RightSidebarTutorial';
-import { startSettingsTutorial } from '../Tutorials/ScriptDriver/SettingsTutorial';
+import { Tutorials } from '../HelpMenu/Tutorials';
+import { startImportExportTutorial } from '../HelpMenu/Tutorials/ScriptDriver/ImportExportTutorial';
+import { startElementsTutorial } from '../HelpMenu/Tutorials/ScriptDriver/ElementsTutorial';
+import { startToolsTutorial } from '../HelpMenu/Tutorials/ScriptDriver/ToolsTutorial';
+import { startSpritesCategoryTutorial } from '../HelpMenu/Tutorials/ScriptDriver/SpritesCategoryTutorial';
+import { startRightSidebarTutorial } from '../HelpMenu/Tutorials/ScriptDriver/RightSidebarTutorial';
+import { startSettingsTutorial } from '../HelpMenu/Tutorials/ScriptDriver/SettingsTutorial';
 
 const banners = [
     { id: 1, img: "controles.jpg", titulo: "controls" },
