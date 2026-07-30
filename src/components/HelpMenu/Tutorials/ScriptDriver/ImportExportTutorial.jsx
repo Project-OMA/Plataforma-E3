@@ -1,7 +1,7 @@
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
-export function startImportExportTutorial() {
+export function startImportExportTutorial(t) {
     const driverObj = driver({
         overlayOpacity: 0.7,
         stagePadding: 5,
@@ -11,37 +11,37 @@ export function startImportExportTutorial() {
 
     driverObj.setSteps([
         {
-            element: '[aria-label="Menu"]',
+            element: `[aria-label="${t('tutorial_menu_label')}"]`,
             popover: {
-                title: 'Menu',
-                description: 'Este menu reúne as principais opções de gerenciamento do mapa',
+                title: t('tutorial_menu_title'),
+                description: t('tutorial_menu_description'),
                 side: 'right',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="novo"]',
+            element: `[aria-label="${t('tutorial_new_label')}"]`,
             popover: {
-                title: 'Novo',
-                description: 'Utilize essa opção para abrir um novo editor',
+                title: t('tutorial_new_title'),
+                description: t('tutorial_new_description'),
                 side: 'right',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="salvar"]',
+            element: `[aria-label="${t('tutorial_save_label')}"]`,
             popover: {
-                title: 'Salvar',
-                description: 'Utilize esta opção para salvar o mapa que está sendo editado',
+                title: t('tutorial_save_title'),
+                description: t('tutorial_save_description'),
                 side: 'right',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="abrir"]',
+            element: `[aria-label="${t('tutorial_open_label')}"]`,
             popover: {
-                title: 'Abrir',
-                description: 'Utilize esta opção para abrir um mapa previamente salvo',
+                title: t('tutorial_open_title'),
+                description: t('tutorial_open_description'),
                 side: 'right',
                 align: 'start'
             }

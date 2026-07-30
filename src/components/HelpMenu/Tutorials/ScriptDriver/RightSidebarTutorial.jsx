@@ -4,7 +4,8 @@ import 'driver.js/dist/driver.css';
 export function startRightSidebarTutorial({
     setIsAttributesOpen,
     setIsHelpOpen,
-    setIsDisplayOpen
+    setIsDisplayOpen,
+    t
 }) {
 
     const driverObj = driver({
@@ -18,11 +19,11 @@ export function startRightSidebarTutorial({
 
     driverObj.setSteps([
         {
-            element: '[aria-label="Atributos do Sprite"]',
+            element: `[aria-label="${t('tutorial_sprite_attributes_label')}"]`,
             popover: {
-                title: 'Atributos do Sprite',
+                title: t('tutorial_sprite_attributes_title'),
                 description:
-                    'Nesta aba são exibidas e editadas as propriedades do elemento atualmente selecionado no mapa',
+                    t('tutorial_sprite_attributes_description'),
                 side: 'left',
                 align: 'start',
 
@@ -36,44 +37,44 @@ export function startRightSidebarTutorial({
         },
 
         {
-            element: '[aria-label="Ajuda"]',
+            element: `[aria-label="${t('tutorial_help_label')}"]`,
             popover: {
-                title: 'Ajuda',
+                title: t('tutorial_help_title'),
                 description:
-                    'Nesta aba estão disponíveis materiais de apoio e informações sobre a plataforma',
+                    t('tutorial_help_description'),
                 side: 'left',
                 align: 'start'
             }
         },
 
         {
-            element: '[aria-label="Controles"]',
+            element: `[aria-label="${t('tutorial_controls_label')}"]`,
             popover: {
-                title: 'Controles',
+                title: t('tutorial_controls_title'),
                 description:
-                    'Nesta aba estão disponíveis os atalhos e controles utilizados para interagir com o editor',
+                    t('tutorial_controls_description'),
                 side: 'left',
                 align: 'center'
             }
         },
 
         {
-            element: '[aria-label="Tutoriais"]',
+            element: `[aria-label="${t('tutorial_tutorials_label')}"]`,
             popover: {
-                title: 'Tutoriais',
+                title: t('tutorial_tutorials_title'),
                 description:
-                    'Nesta aba estão disponíveis os tutoriais guiados para auxiliar no uso da plataforma',
+                    t('tutorial_tutorials_description'),
                 side: 'left',
                 align: 'center'
             }
         },
 
         {
-            element: '[aria-label="Sobre"]',
+            element: `[aria-label="${t('tutorial_about_label')}"]`,
             popover: {
-                title: 'Sobre',
+                title: t('tutorial_about_title'),
                 description:
-                    'Nesta aba são apresentadas informações gerais sobre a plataforma e seu desenvolvimento',
+                    t('tutorial_about_description'),
                 side: 'left',
                 align: 'center',
                 onNextClick: () => {
@@ -86,11 +87,11 @@ export function startRightSidebarTutorial({
         },
 
         {
-            element: '[aria-label="Exibir"]',
+            element: `[aria-label="${t('tutorial_display_label')}"]`,
             popover: {
-                title: 'Exibir',
+                title: t('tutorial_display_title'),
                 description:
-                    'Nesta aba é possível controlar a visualização dos elementos do mapa, exibindo ou ocultando as categorias disponíveis no editor',
+                    t('tutorial_display_description'),
                 side: 'left',
                 align: 'start',
             }

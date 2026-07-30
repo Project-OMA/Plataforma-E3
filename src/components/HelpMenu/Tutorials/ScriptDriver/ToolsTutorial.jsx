@@ -1,7 +1,7 @@
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
-export function startToolsTutorial() {
+export function startToolsTutorial(t) {
     const driverObj = driver({
         overlayOpacity: 0.7,
         stagePadding: 5,
@@ -11,19 +11,19 @@ export function startToolsTutorial() {
 
     driverObj.setSteps([
         {
-            element: '[aria-label="Desfazer"]',
+            element: `[aria-label="${t('tutorial_undo_label')}"]`,
             popover: {
-                title: 'Desfazer',
-                description: 'Desfaz a última ação realizada no mapa',
+                title: t('tutorial_undo_title'),
+                description: t('tutorial_undo_description'),
                 side: 'top',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="apagador (E)"]',
+            element: `[aria-label="${t('tutorial_eraser_label')}"]`,
             popover: {
-                title: 'Apagador',
-                description: 'Ativa a ferramenta de apagar elementos do mapa. Utilize o ícone ou pressione E no teclado',
+                title: t('tutorial_eraser_title'),
+                description: t('tutorial_eraser_description'),
                 side: 'top',
                 align: 'start'
             }

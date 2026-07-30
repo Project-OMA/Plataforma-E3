@@ -1,7 +1,8 @@
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
-export function startElementsTutorial() {
+export function startElementsTutorial(t) {
+
     const driverObj = driver({
         overlayOpacity: 0.7,
         stagePadding: 5,
@@ -11,37 +12,37 @@ export function startElementsTutorial() {
 
     driverObj.setSteps([
         {
-            element: '[aria-label="Elementos do Mapa"]',
+            element: `[aria-label="${t('map_elements')}"]`,
             popover: {
-                title: 'Elementos',
-                description: 'Nesta aba você pode visualizar e gerenciar os elementos utilizados no mapa',
+                title: t('tutorial_elements_title'),
+                description: t('tutorial_elements_description'),
                 side: 'left',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="visualizar"]',
+            element: `[aria-label="${t('tutorial_visibility_label').toLowerCase()}"]`,
             popover: {
-                title: 'Visualizar',
-                description: 'Utilize esta opção para habilitar ou desabilitar a exibição dos elementos desta categoria no mapa',
+                title: t('tutorial_visibility_title'),
+                description: t('tutorial_visibility_description'),
                 side: 'right',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="Trancar"]',
+            element: `[aria-label="${t('tutorial_lock_label')}"]`,
             popover: {
-                title: 'Trancar',
-                description: 'Utilize esta opção para trancar o objeto',
+                title: t('tutorial_lock_title'),
+                description: t('tutorial_lock_description'),
                 side: 'right',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="Expandir layer"]',
+            element: `[aria-label="${t('tutorial_expand_label')}"]`,
             popover: {
-                title: 'Expandir',
-                description: 'Utilize esta opção para expandir os elementos desta categoria',
+                title: t('tutorial_expand_title'),
+                description: t('tutorial_expand_description'),
                 side: 'right',
                 align: 'start'
             }

@@ -1,6 +1,7 @@
 import styles from './Tutorials.module.css';
 import { Button } from '../../Button';
 import { IoClose } from "react-icons/io5";
+import { useTranslation } from 'react-i18next';
 
 export function Tutorials({
     active = false,
@@ -12,6 +13,8 @@ export function Tutorials({
     onStartRightSidebar,
     onStartSettings
 }) {
+    const { t } = useTranslation();
+
     if (!active) return null;
 
     return (
@@ -27,13 +30,13 @@ export function Tutorials({
                 </button>
 
                 <h2 className={styles.title}>
-                    Tutoriais
+                    {t('tutorials')}
                 </h2>
 
                 <div className={styles.content}>
 
                     <Button
-                        info="Importação e Exportação"
+                        info={t('tutorial_import_export')}
                         onClick={onStartImportExport}
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
@@ -42,12 +45,12 @@ export function Tutorials({
                         style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
                     >
                         <span className={styles.buttonText}>
-                            Importação e exportação
+                            {t('tutorial_import_export')}
                         </span>
                     </Button>
 
                     <Button
-                        info="Elementos"
+                        info={t('tutorial_elements')}
                         onClick={onStartElements}
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
@@ -57,12 +60,12 @@ export function Tutorials({
 
                     >
                         <span className={styles.buttonText}>
-                            Elementos
+                            {t('tutorial_elements')}
                         </span>
                     </Button>
 
                     <Button
-                        info="Ferramentas de edição"
+                        info={t('tutorial_tools')}
                         onClick={onStartTools}
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
@@ -72,11 +75,11 @@ export function Tutorials({
 
                     >
                         <span className={styles.buttonText}>
-                            Ferramentas de edição
+                            {t('tutorial_tools')}
                         </span>
                     </Button>
                     <Button
-                        info="Categoria de sprites"
+                        info={t('tutorial_sprites_category')}
                         onClick={onStartSpritesCategory}
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
@@ -86,12 +89,12 @@ export function Tutorials({
 
                     >
                         <span className={styles.buttonText}>
-                            Categoria de sprites
+                            {t('tutorial_sprites_category')}
                         </span>
                     </Button>
 
                     <Button
-                        info="Barra lateral direita"
+                        info={t('tutorial_right_sidebar')}
                         onClick={onStartRightSidebar}
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
@@ -100,12 +103,12 @@ export function Tutorials({
                         style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
                     >
                         <span className={styles.buttonText}>
-                            Barra lateral direita
+                            {t('tutorial_right_sidebar')}
                         </span>
                     </Button>
 
                     <Button
-                        info="Configurações"
+                        info={t('tutorial_settings')}
                         onClick={onStartSettings}
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
@@ -114,7 +117,7 @@ export function Tutorials({
                         style={{ width: '300px', boxShadow: '0 6px 14px rgba(0, 0, 0, 0.22)' }}
                     >
                         <span className={styles.buttonText}>
-                            Configurações
+                            {t('tutorial_settings')}
                         </span>
                     </Button>
                 </div>

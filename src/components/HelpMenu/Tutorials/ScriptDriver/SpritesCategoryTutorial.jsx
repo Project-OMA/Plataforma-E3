@@ -1,7 +1,7 @@
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
-export function startSpritesCategoryTutorial() {
+export function startSpritesCategoryTutorial(t) {
     const driverObj = driver({
         overlayOpacity: 0.7,
         stagePadding: 5,
@@ -11,19 +11,19 @@ export function startSpritesCategoryTutorial() {
 
     driverObj.setSteps([
         {
-            element: '[aria-label="Categoria de Sprites"]',
+            element: `[aria-label="${t('tutorial_sprite_categories_label')}"]`,
             popover: {
-                title: 'Categorias',
-                description: 'Aqui você escolhe a categoria dos elementos disponíveis para adicionar ao mapa.',
+                title: t('tutorial_sprite_categories_title'),
+                description:t('tutorial_sprite_categories_description'),
                 side: 'right',
                 align: 'start'
             }
         },
         {
-            element: '[aria-label="sprites"] > :first-child',
+            element: `[aria-label="${t('tutorial_sprites_label')}"] > :first-child`,
             popover: {
-                title: 'Elementos',
-                description: 'Após selecionar uma categoria, seus elementos ficam disponíveis aqui para serem utilizados no mapa.',
+                title: t('tutorial_sprites_title'),
+                description: t('tutorial_sprites_description'),
                 side: 'top',
                 align: 'center'
             }

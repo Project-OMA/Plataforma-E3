@@ -2,11 +2,14 @@ import styles from './Controls.module.css';
 import mouse from '../../../../public/guide/mouse.png'
 import teclado from '../../../../public/guide/teclado.png'
 import { IoClose } from 'react-icons/io5';
+import { useTranslation } from 'react-i18next';
 
 export function Controls({
     active = false,
     setActive
 }) {
+
+    const { t } = useTranslation();
 
     if (!active) return null;
 
@@ -27,14 +30,14 @@ export function Controls({
                     <IoClose />
                 </button>
                 <h2 className={styles.title}>
-                    Controles
+                    {t('controls_modal')}
                 </h2>
                 <div className={styles.content}>
 
                     <div className={styles.controlCard}>
 
                         <h3 className={styles.cardTitle}>
-                            Mouse
+                            {t('mouse')}
                         </h3>
 
                         <div className={styles.controlItem}>
@@ -46,11 +49,11 @@ export function Controls({
 
                             <div className={styles.description}>
                                 <p>
-                                    <strong>Botão esquerdo:</strong> ativa e interage com os elementos
+                                    <strong>{t('mouse_left')}:</strong> {t('mouse_left_description')}
                                 </p>
 
                                 <p>
-                                    <strong>Botão direito:</strong> rotaciona ou apaga o elemento selecionado
+                                    <strong>{t('mouse_right')}:</strong> {t('mouse_right_description')}
                                 </p>
                             </div>
                         </div>
@@ -61,7 +64,7 @@ export function Controls({
                     <div className={styles.controlCard}>
 
                         <h3 className={styles.cardTitle}>
-                            Teclado
+                            {t('keyboard')}
                         </h3>
 
                         <div className={styles.controlItem}>
@@ -73,10 +76,10 @@ export function Controls({
 
                             <div className={styles.description}>
                                 <p>
-                                    Pressione <strong>E</strong> para ativar ou desativar o apagador
+                                    {t('keyboard_e_description')} <strong>E</strong> {t('keyboard_e_description_end')}
                                 </p>
                                 <p>
-                                    Com o apagador ativado, clique e arraste com o botão esquerdo do mouse sobre a área que deseja apagar
+                                    {t('eraser_description')}
                                 </p>
                             </div>
                         </div>

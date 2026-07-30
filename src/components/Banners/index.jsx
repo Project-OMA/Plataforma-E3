@@ -105,28 +105,28 @@ export function Banners() {
 
     useEffect(() => {
         if (shouldStartImportExportTutorial && isMenuOpen) {
-            startImportExportTutorial();
+            startImportExportTutorial(t);
             setShouldStartImportExportTutorial(false);
         }
     }, [shouldStartImportExportTutorial, isMenuOpen]);
 
     useEffect(() => {
         if (shouldStartElementsTutorial && isElementsOpen) {
-            startElementsTutorial();
+            startElementsTutorial(t);
             setShouldStartElementsTutorial(false);
         }
     }, [shouldStartElementsTutorial, isElementsOpen]);
 
     useEffect(() => {
         if (shouldStartToolsTutorial) {
-            startToolsTutorial();
+            startToolsTutorial(t);
             setShouldStartToolsTutorial(false);
         }
     }, [shouldStartToolsTutorial]);
 
     useEffect(() => {
         if (shouldStartSpritesCategoryTutorial) {
-            startSpritesCategoryTutorial();
+            startSpritesCategoryTutorial(t);
             setShouldStartSpritesCategoryTutorial(false);
         }
     }, [shouldStartSpritesCategoryTutorial]);
@@ -136,7 +136,8 @@ export function Banners() {
             startRightSidebarTutorial({
                 setIsAttributesOpen,
                 setIsHelpOpen,
-                setIsDisplayOpen
+                setIsDisplayOpen,
+                t
             });
 
             setShouldStartRightSidebarTutorial(false);
@@ -146,7 +147,8 @@ export function Banners() {
     useEffect(() => {
         if (shouldStartSettingsTutorial) {
             startSettingsTutorial({
-                setSettingsOpen
+                setSettingsOpen,
+                t
             });
 
             setShouldStartSettingsTutorial(false);
