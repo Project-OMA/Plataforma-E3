@@ -1,5 +1,4 @@
 import styles from './LanguageConfiguration.module.css'
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const flags = [
@@ -28,10 +27,7 @@ export function LanguageConfiguration() {
     const { i18n } = useTranslation();
     const { t } = useTranslation();
 
-    const [selected, setSelected] = useState("brazil");
-
     const handleSelectFlag = (flag) => {
-        setSelected(flag.id);
         i18n.changeLanguage(flag.lng);
     };
 
@@ -45,7 +41,7 @@ export function LanguageConfiguration() {
                             type="radio"
                             name="flag"
                             value={flag.id}
-                            checked={selected === flag.id}
+                            checked={i18n.language.startsWith(flag.lng)}
                             onChange={() => handleSelectFlag(flag)}
                             className={styles.radio}
                         />
@@ -53,7 +49,8 @@ export function LanguageConfiguration() {
                             src={flag.src}
                             alt={flag.alt}
                             width="40"
-                            className={`${styles.img} ${selected === flag.id ? styles.selected : ''}`}
+                            className={`${styles.img} ${i18n.language.startsWith(flag.lng) ? styles.selected : ''
+                                }`}
                         />
                     </label>
                 ))}
