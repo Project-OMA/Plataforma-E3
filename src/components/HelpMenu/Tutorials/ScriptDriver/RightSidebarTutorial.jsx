@@ -22,8 +22,7 @@ export function startRightSidebarTutorial({
             element: `[aria-label="${t('tutorial_sprite_attributes_label')}"]`,
             popover: {
                 title: t('tutorial_sprite_attributes_title'),
-                description:
-                    t('tutorial_sprite_attributes_description'),
+                description: t('tutorial_sprite_attributes_description'),
                 side: 'left',
                 align: 'start',
 
@@ -40,10 +39,16 @@ export function startRightSidebarTutorial({
             element: `[aria-label="${t('tutorial_help_label')}"]`,
             popover: {
                 title: t('tutorial_help_title'),
-                description:
-                    t('tutorial_help_description'),
+                description: t('tutorial_help_description'),
                 side: 'left',
-                align: 'start'
+                align: 'start',
+
+                onPrevClick: () => {
+                    setIsHelpOpen(false);
+                    setIsDisplayOpen(false);
+                    setIsAttributesOpen(true);
+                    driverObj.movePrevious();
+                }
             }
         },
 
@@ -51,8 +56,7 @@ export function startRightSidebarTutorial({
             element: `[aria-label="${t('tutorial_controls_label')}"]`,
             popover: {
                 title: t('tutorial_controls_title'),
-                description:
-                    t('tutorial_controls_description'),
+                description: t('tutorial_controls_description'),
                 side: 'left',
                 align: 'center'
             }
@@ -62,8 +66,7 @@ export function startRightSidebarTutorial({
             element: `[aria-label="${t('tutorial_tutorials_label')}"]`,
             popover: {
                 title: t('tutorial_tutorials_title'),
-                description:
-                    t('tutorial_tutorials_description'),
+                description: t('tutorial_tutorials_description'),
                 side: 'left',
                 align: 'center'
             }
@@ -73,10 +76,10 @@ export function startRightSidebarTutorial({
             element: `[aria-label="${t('tutorial_about_label')}"]`,
             popover: {
                 title: t('tutorial_about_title'),
-                description:
-                    t('tutorial_about_description'),
+                description: t('tutorial_about_description'),
                 side: 'left',
                 align: 'center',
+
                 onNextClick: () => {
                     setIsAttributesOpen(false);
                     setIsHelpOpen(false);
@@ -90,10 +93,16 @@ export function startRightSidebarTutorial({
             element: `[aria-label="${t('tutorial_display_label')}"]`,
             popover: {
                 title: t('tutorial_display_title'),
-                description:
-                    t('tutorial_display_description'),
+                description: t('tutorial_display_description'),
                 side: 'left',
                 align: 'start',
+
+                onPrevClick: () => {
+                    setIsDisplayOpen(false);
+                    setIsHelpOpen(true);
+                    setIsAttributesOpen(false);
+                    driverObj.movePrevious();
+                }
             }
         }
     ]);
