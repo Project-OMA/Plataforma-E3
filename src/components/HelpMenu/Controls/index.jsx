@@ -1,6 +1,4 @@
 import styles from './Controls.module.css';
-import mouse from '../../../../public/guide/mouse.png'
-import teclado from '../../../../public/guide/teclado.png'
 import { IoClose } from 'react-icons/io5';
 import { useTranslation } from 'react-i18next';
 
@@ -42,7 +40,7 @@ export function Controls({
 
                         <div className={styles.controlItem}>
                             <img
-                                src={mouse}
+                                src="/guide/mouse.png"
                                 alt="Mouse"
                                 className={styles.controlImage}
                             />
@@ -69,7 +67,7 @@ export function Controls({
 
                         <div className={styles.controlItem}>
                             <img
-                                src={teclado}
+                                src="/guide/teclado.png"
                                 alt="Tecla E"
                                 className={styles.controlImage}
                             />
