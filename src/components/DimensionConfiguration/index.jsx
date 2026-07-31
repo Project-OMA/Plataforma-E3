@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTileMap } from '../../contexts/TileMapContext';
 import { useTranslation } from 'react-i18next';
 
-export function DimensionConfiguration(){
+export function DimensionConfiguration() {
 
     const { t } = useTranslation();
 
@@ -35,23 +35,23 @@ export function DimensionConfiguration(){
         setTilemap(updatedTilemap);
     };
 
-    return(
+    return (
         <div>
             <h4 className={styles.title}>
                 {t('canvas_dimension')}
             </h4>
-            
-            <form onSubmit={handleSubmit} className={styles.form}>
+
+            <form onSubmit={handleSubmit} className={styles.form} aria-label='form-container'>
 
                 <div className={styles.inputDimension}>
                     <label htmlFor="largura" className={styles.label}>{t('width')}</label>
                     <input
                         className={styles.inputNumber}
-                        type="number" 
-                        id="largura" 
-                        min={2} 
-                        value={formWidth} 
-                        onChange={(e) => setFormWidth(Number(e.target.value))} 
+                        type="number"
+                        id="largura"
+                        min={2}
+                        value={formWidth}
+                        onChange={(e) => setFormWidth(Number(e.target.value))}
                     />
                 </div>
 
@@ -61,11 +61,11 @@ export function DimensionConfiguration(){
                     <label htmlFor="altura" className={styles.label}>{t('height')}</label>
                     <input
                         className={styles.inputNumber}
-                        type="number" 
-                        id="altura" 
-                        min={2} 
-                        value={formHeight} 
-                        onChange={(e) => setFormHeight(Number(e.target.value))} 
+                        type="number"
+                        id="altura"
+                        min={2}
+                        value={formHeight}
+                        onChange={(e) => setFormHeight(Number(e.target.value))}
                     />
                 </div>
 

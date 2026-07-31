@@ -1,0 +1,143 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.dialog {
+    position: relative;
+    width: 900px;
+    max-width: 90%;
+    max-height: 90vh;
+    padding: 30px;
+    border-radius: 15px;
+    background: white;
+    overflow-y: auto;
+}
+
+.closeButton {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 26px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.closeButton:hover {
+    background: rgba(0, 0, 0, .08);
+}
+
+.title {
+    margin: 0 0 30px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 500;
+    color: #333;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+}
+
+.controlCard {
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.controlItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 24px;
+}
+
+.divider {
+    width: 2px;
+    background: #d7d7d7;
+    border-radius: 999px;
+    align-self: stretch;
+}
+
+.controlImage {
+    width: 90px;
+    height: auto;
+    object-fit: contain;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.description p {
+    margin: 0;
+}
+
+.description strong {
+    color: #222;
+}
+
+.closeButton {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    font-size: 24px;
+    transition: background .2s, color .2s;
+}
+
+.closeButton:hover {
+    background: rgba(0, 0, 0, .08);
+    color: var(--primary);
+}
+
+.divider {
+    width: 2px;
+    background: #d7d7d7;
+    border-radius: 999px;
+    align-self: stretch;
+}
+
+.cardTitle {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 500;
+    color: #333;
+}

@@ -35,7 +35,7 @@ export function App() {
             <Attributes />
             <Banners />
             <ViewLayers />
-            <View3D />
+            {/* <View3D /> */}
             <Configuration />
             <Undo />
             <TileEraser />
