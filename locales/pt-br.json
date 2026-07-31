@@ -193,5 +193,8 @@
     "tutorial_undo_description": "Desfaz a última ação realizada no mapa",
     "tutorial_eraser_title": "Apagador",
     "tutorial_eraser_label": "apagador (E)",
-    "tutorial_eraser_description": "Ativa a ferramenta para apagar elementos do mapa Utilize o ícone ou pressione E no teclado"
+    "tutorial_eraser_description": "Permite apagar elementos do mapa. Utilize o ícone ou pressione E no teclado para ativar ou desativar a ferramenta",
+    "driver_next": "Próximo",
+    "driver_previous": "Voltar",
+    "driver_finish": "Concluir"
 }

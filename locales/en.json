@@ -193,5 +193,8 @@
     "tutorial_undo_description": "Undoes the last action performed on the map",
     "tutorial_eraser_title": "Eraser",
     "tutorial_eraser_label": "eraser (E)",
-    "tutorial_eraser_description": "Activates the tool used to erase map elements Use the icon or press E on the keyboard"
+    "tutorial_eraser_description": "Erase map elements. Activate it using the icon or by pressing E",
+    "driver_next": "Next",
+    "driver_previous": "Back",
+    "driver_finish": "Finish"
 }

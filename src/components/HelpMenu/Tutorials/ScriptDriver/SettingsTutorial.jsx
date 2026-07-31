@@ -7,12 +7,14 @@ export function startSettingsTutorial({
 }) {
 
     const driverObj = driver({
-        showProgress: true,
         animate: true,
         overlayOpacity: 0.7,
         stagePadding: 6,
         stageRadius: 8,
-        popoverClass: "oma-tutorial-popover"
+        popoverClass: "oma-tutorial-popover",
+        nextBtnText: t('driver_next'),
+        prevBtnText: t('driver_previous'),
+        doneBtnText: t('driver_finish')
     });
 
     driverObj.setSteps([

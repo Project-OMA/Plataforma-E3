@@ -193,5 +193,8 @@
     "tutorial_undo_description": "Deshace la última acción realizada en el mapa",
     "tutorial_eraser_title": "Borrador",
     "tutorial_eraser_label": "eraser (E)",
-    "tutorial_eraser_description": "Activa la herramienta para borrar elementos del mapa Utilice el icono o presione E en el teclado"
+    "tutorial_eraser_description": "Permite borrar elementos del mapa. Actívela mediante el ícono o presionando E",
+    "driver_next": "Siguiente",
+    "driver_previous": "Atrás",
+    "driver_finish": "Finalizar"
 }
